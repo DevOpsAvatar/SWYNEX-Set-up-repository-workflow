@@ -1,4 +1,4 @@
 test_id,test_case,expected,observed,pass_fail,evidence
-T01,Normal input,,,,
-T02,Missing or empty input,,,,
-T03,Constraint violation,,,,
+T01,Normal input via feature PR into develop,CI validate passes and merge is allowed,validate passed (marked Required) and PR #1 was merged into develop,PASS,validation/evidence/t01-pull-request.png; t01-required-check.png; t01-merged.png
+T02,Missing or empty input (empty working CSV in PR #2),CI fails and the merge is blocked,validate failed on the empty file (FILE EMPTY); PR #2 was closed unmerged,PASS,validation/evidence/t02-terminal-fail.png; t02-ci-failed.png; t02-validate.png; t02-log.png
+T03,Constraint violation (negative duration_seconds in a PR; direct push to main),CI fails on the negative duration and a direct push to protected main is rejected,validate failed on duration_seconds -5 and the PR was closed unmerged; direct push to main was rejected with GH013 (changes must be made through a pull request; required check validate expected),PASS,validation/evidence/t03-terminal-fail.png; t03-ci-failed.png; t03-log.png; t03-PR-closed.png; t03-direct-push-rejected.png
