@@ -16,3 +16,5 @@ All data is **synthetic** practice data supplied by SWYNEX (`practice-data.csv`,
 ## Observations (documented, not "fixed")
 - Stage and status vary independently: e.g. RUN-0007, RUN-0015 and RUN-0019 are `complete` but `open`. No rule linking them is supplied, so none is enforced.
 - The dictionary calls values "fictional practice value", so A3 is an inference and is listed as a limitation.
+
+_Reviewed: workflow setup started._
