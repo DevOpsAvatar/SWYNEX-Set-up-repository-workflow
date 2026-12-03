@@ -1,0 +1,20 @@
+name: validate-data
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate original input
+        run: python scripts/validate.py data/original/practice-data.csv
+      - name: Validate working copy
+        run: python scripts/validate.py data/working/practice-data.working.csv
+      - name: Validate JSON mock input
+        run: python scripts/validate.py data/original/mock-input.json
